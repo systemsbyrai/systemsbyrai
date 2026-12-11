@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RAI | Operations Support for Small Business Owners</title>
@@ -262,33 +263,49 @@ body{padding-bottom:70px}
    </div>
    <div class="panel">
     <h3>Prefer to message first?</h3>
-   <form action="https://script.google.com/macros/s/AKfycbxzFldnT5Z4-jpMfDlGCnzJ0ONuQEXdB-lMRChd9REvHn6f0e2FbA2cAWiZ_8jONLPk/exec" id="signupForm">
-     <label for="name">Name</label><input id="name" name="name" required autocomplete="name">
-     <label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email">
-     <label for="challenge">What's your biggest operations headache?</label><textarea id="challenge" name="challenge"></textarea>
+   
+<script src="https://forminit.com/sdk/v1/forminit.js"></script>
+
+<form id="contact-form" enctype="multipart/form-data">
+ 
+    <input name="fi-sender-fullName"  placeholder="Full name" />
+  <input name="fi-sender-email"     placeholder="Email" />
+
+  <input type="hidden" name="fi-sender-userId" value="ext_12345" />
+
+  <!-- text: free-form answer, no validation -->
+  <textarea name="fi-text-message" placeholder="Message"></textarea>
      <button class="btn" type="submit" style="width:100%">Send Message</button>
      <p class="small" style="margin:10px 0 0">Your details will be used only to respond to your inquiry. <span>Privacy policy page to be added before launch.</span></p>
-	<script>
-const form = document.getElementById("signupForm");
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const status = document.getElementById("status");
-  status.textContent = "Sending...";
-  try {
-    await fetch("https://script.google.com/macros/s/AKfycbxzFldnT5Z4-jpMfDlGCnzJ0ONuQEXdB-lMRChd9REvHn6f0e2FbA2cAWiZ_8jONLPk/exec", {
-      method: "POST",
-      mode: "no-cors",
-      body: new URLSearchParams(new FormData(form))
-    });
-    status.textContent = "Thank you! We'll be in touch.";
-    form.reset();
-  } catch (err) {
-    status.textContent = "Something went wrong. Please try again.";
-  }
-});
-</script>    
+
+  <!-- sender: who submitted the form -->
+  
+  <p id="form-status"></p>
 </form>
-   </div>
+
+<script>
+  const forminit = new Forminit();
+  const FORM_ID = "xggim6m1b9i";
+
+  document.getElementById("contact-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const { data, error } = await forminit.submit(FORM_ID, formData);
+
+    const status = document.getElementById("form-status");
+
+    if (error) {
+      status.textContent = error.message;
+      return;
+    }
+
+    status.textContent = "Message sent successfully!";
+    e.target.reset();
+  });
+</script>
+
+      </div>
   </div>
  </section>
 </main>
